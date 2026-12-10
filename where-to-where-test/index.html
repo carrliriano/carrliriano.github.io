@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to Where — connection test</title>
+<style>body{font-family:system-ui,sans-serif;padding:24px;font-size:18px;line-height:1.5}pre{background:#f2f2f2;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word}</style>
+</head><body>
+<h2>Connection test</h2>
+<p id="status">Asking the server…</p>
+<pre id="out"></pre>
+<script>
+const t0 = Date.now();
+fetch('https://where-to-where.onrender.com/health', {cache:'no-store'})
+  .then(r => r.text().then(t => {
+    document.getElementById('status').textContent = 'SUCCESS in ' + ((Date.now()-t0)/1000).toFixed(1) + 's — HTTP ' + r.status;
+    document.getElementById('out').textContent = t;
+  }))
+  .catch(e => {
+    document.getElementById('status').textContent = 'FAILED after ' + ((Date.now()-t0)/1000).toFixed(1) + 's';
+    document.getElementById('out').textContent = String(e && e.name) + ': ' + String(e && e.message);
+  });
+</script>
+</body></html>
