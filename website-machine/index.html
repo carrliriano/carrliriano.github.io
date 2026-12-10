@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Machine — Free Example Builds</title><style>
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f1420;color:#eef2f7;margin:0;padding:28px 20px}
+h1{font-size:1.7rem} p.sub{color:#9db0c2;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.card{background:#182233;border:1px solid #263650;border-radius:14px;padding:18px;text-decoration:none;color:inherit;display:block}
+.card h3{margin:10px 0 4px;font-size:1.05rem} .card p{color:#9db0c2;font-size:.9rem;margin:2px 0} .card .t{color:#d7e2ee}
+.sw{height:8px;border-radius:99px}
+.view[hidden]{display:none} .backbar{background:#182233;color:#eef2f7;padding:12px 20px;font-family:'Segoe UI',system-ui,sans-serif}
+.backbar a{color:#9db0c2}</style>
+<style>#view-bon-nails *{box-sizing:border-box;margin:0;padding:0}
+#view-bon-nails{font-family:'Jost', 'Segoe UI', sans-serif;background:#fdf5f6;color:#38262c;line-height:1.55}
+#view-bon-nails a{color:inherit}
+#view-bon-nails .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f3d9df;position:sticky;top:0;z-index:5}
+#view-bon-nails .logo{font-family:'Playfair Display', Georgia, serif;font-weight:700;font-size:1.15rem}
+#view-bon-nails .callbtn{background:#b4526e;color:#fff;text-decoration:none;padding:10px 18px;border-radius:16px;font-weight:700}
+#view-bon-nails .hero{background:#f9e8ec;padding:56px 20px 48px;text-align:center}
+#view-bon-nails .hero h1{font-family:'Playfair Display', Georgia, serif;font-size:2.4rem;line-height:1.12;max-width:720px;margin:0 auto 14px}
+#view-bon-nails .hero p{color:#8a7078;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-bon-nails .badge{display:inline-block;background:#ffffff;border:1px solid #b4526e;color:#b4526e;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-bon-nails .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-bon-nails .btn{background:#b4526e;color:#fff;text-decoration:none;padding:14px 28px;border-radius:16px;font-weight:700;font-size:1.02rem}
+#view-bon-nails .btn2{background:transparent;border:2px solid #b4526e;color:#b4526e;text-decoration:none;padding:12px 26px;border-radius:16px;font-weight:700}
+#view-bon-nails section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-bon-nails h2{font-family:'Playfair Display', Georgia, serif;font-size:1.6rem;margin-bottom:14px;}
+#view-bon-nails .about{color:#8a7078;font-size:1.05rem}
+#view-bon-nails .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-bon-nails .svc{background:#ffffff;border:1px solid #f3d9df;border-left:4px solid #b4526e;padding:16px;border-radius:16px;font-weight:600}
+#view-bon-nails .feature{background:#ffffff;border:1px solid #f3d9df;border-radius:16px;padding:28px}
+#view-bon-nails .feature p{color:#8a7078;margin-bottom:16px}
+#view-bon-nails input,#view-bon-nails textarea,#view-bon-nails select{width:100%;padding:12px;border:1px solid #f3d9df;border-radius:8px;margin-bottom:12px;font:inherit;background:#fdf5f6}
+#view-bon-nails .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f3d9df;flex-wrap:wrap}
+#view-bon-nails footer{background:#f9e8ec;color:#8a7078;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-bon-nails .thanks{display:none;background:#f3d9df;padding:14px;border-radius:8px;font-weight:600}
+#view-panaderia-alicias *{box-sizing:border-box;margin:0;padding:0}
+#view-panaderia-alicias{font-family:'Segoe UI', Verdana, sans-serif;background:#fdf6ec;color:#3d2c1c;line-height:1.55}
+#view-panaderia-alicias a{color:inherit}
+#view-panaderia-alicias .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f5e3c2;position:sticky;top:0;z-index:5}
+#view-panaderia-alicias .logo{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:1.15rem}
+#view-panaderia-alicias .callbtn{background:#c0392b;color:#fff;text-decoration:none;padding:10px 18px;border-radius:16px;font-weight:700}
+#view-panaderia-alicias .hero{background:#fbeed3;padding:56px 20px 48px;text-align:center}
+#view-panaderia-alicias .hero h1{font-family:Georgia, 'Times New Roman', serif;font-size:2.4rem;line-height:1.12;max-width:720px;margin:0 auto 14px}
+#view-panaderia-alicias .hero p{color:#8a715a;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-panaderia-alicias .badge{display:inline-block;background:#ffffff;border:1px solid #c0392b;color:#c0392b;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-panaderia-alicias .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-panaderia-alicias .btn{background:#c0392b;color:#fff;text-decoration:none;padding:14px 28px;border-radius:16px;font-weight:700;font-size:1.02rem}
+#view-panaderia-alicias .btn2{background:transparent;border:2px solid #c0392b;color:#c0392b;text-decoration:none;padding:12px 26px;border-radius:16px;font-weight:700}
+#view-panaderia-alicias section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-panaderia-alicias h2{font-family:Georgia, 'Times New Roman', serif;font-size:1.6rem;margin-bottom:14px;}
+#view-panaderia-alicias .about{color:#8a715a;font-size:1.05rem}
+#view-panaderia-alicias .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-panaderia-alicias .svc{background:#ffffff;border:1px solid #f5e3c2;border-left:4px solid #c0392b;padding:16px;border-radius:16px;font-weight:600}
+#view-panaderia-alicias .feature{background:#ffffff;border:1px solid #f5e3c2;border-radius:16px;padding:28px}
+#view-panaderia-alicias .feature p{color:#8a715a;margin-bottom:16px}
+#view-panaderia-alicias input,#view-panaderia-alicias textarea,#view-panaderia-alicias select{width:100%;padding:12px;border:1px solid #f5e3c2;border-radius:8px;margin-bottom:12px;font:inherit;background:#fdf6ec}
+#view-panaderia-alicias .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f5e3c2;flex-wrap:wrap}
+#view-panaderia-alicias footer{background:#fbeed3;color:#8a715a;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-panaderia-alicias .thanks{display:none;background:#f5e3c2;padding:14px;border-radius:8px;font-weight:600}
+#view-oish-barber-shop *{box-sizing:border-box;margin:0;padding:0}
+#view-oish-barber-shop{font-family:'Inter', 'Segoe UI', sans-serif;background:#0d0d0f;color:#f5f2ea;line-height:1.55}
+#view-oish-barber-shop a{color:inherit}
+#view-oish-barber-shop .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#17171a;border-bottom:1px solid #26262b;position:sticky;top:0;z-index:5}
+#view-oish-barber-shop .logo{font-family:'Archivo', 'Arial Black', sans-serif;font-weight:700;font-size:1.15rem}
+#view-oish-barber-shop .callbtn{background:#c8a24a;color:#fff;text-decoration:none;padding:10px 18px;border-radius:4px;font-weight:700}
+#view-oish-barber-shop .hero{background:#17171a;padding:56px 20px 48px;text-align:center}
+#view-oish-barber-shop .hero h1{font-family:'Archivo', 'Arial Black', sans-serif;font-size:2.4rem;line-height:1.12;text-transform:uppercase;letter-spacing:.04em;max-width:720px;margin:0 auto 14px}
+#view-oish-barber-shop .hero p{color:#a49f92;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-oish-barber-shop .badge{display:inline-block;background:#17171a;border:1px solid #c8a24a;color:#c8a24a;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-oish-barber-shop .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-oish-barber-shop .btn{background:#c8a24a;color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:700;font-size:1.02rem}
+#view-oish-barber-shop .btn2{background:transparent;border:2px solid #c8a24a;color:#c8a24a;text-decoration:none;padding:12px 26px;border-radius:4px;font-weight:700}
+#view-oish-barber-shop section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-oish-barber-shop h2{font-family:'Archivo', 'Arial Black', sans-serif;font-size:1.6rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em;}
+#view-oish-barber-shop .about{color:#a49f92;font-size:1.05rem}
+#view-oish-barber-shop .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-oish-barber-shop .svc{background:#17171a;border:1px solid #26262b;border-left:4px solid #c8a24a;padding:16px;border-radius:4px;font-weight:600}
+#view-oish-barber-shop .feature{background:#17171a;border:1px solid #26262b;border-radius:4px;padding:28px}
+#view-oish-barber-shop .feature p{color:#a49f92;margin-bottom:16px}
+#view-oish-barber-shop input,#view-oish-barber-shop textarea,#view-oish-barber-shop select{width:100%;padding:12px;border:1px solid #26262b;border-radius:8px;margin-bottom:12px;font:inherit;background:#0d0d0f}
+#view-oish-barber-shop .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #26262b;flex-wrap:wrap}
+#view-oish-barber-shop footer{background:#17171a;color:#a49f92;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-oish-barber-shop .thanks{display:none;background:#26262b;padding:14px;border-radius:8px;font-weight:600}
+#view-antojitos-peruanos *{box-sizing:border-box;margin:0;padding:0}
+#view-antojitos-peruanos{font-family:'Inter', 'Segoe UI', sans-serif;background:#fff8ec;color:#33231a;line-height:1.55}
+#view-antojitos-peruanos a{color:inherit}
+#view-antojitos-peruanos .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f7dfae;position:sticky;top:0;z-index:5}
+#view-antojitos-peruanos .logo{font-family:'Archivo', 'Arial Black', sans-serif;font-weight:700;font-size:1.15rem}
+#view-antojitos-peruanos .callbtn{background:#d64027;color:#fff;text-decoration:none;padding:10px 18px;border-radius:4px;font-weight:700}
+#view-antojitos-peruanos .hero{background:#fdeeda;padding:56px 20px 48px;text-align:center}
+#view-antojitos-peruanos .hero h1{font-family:'Archivo', 'Arial Black', sans-serif;font-size:2.4rem;line-height:1.12;text-transform:uppercase;letter-spacing:.04em;max-width:720px;margin:0 auto 14px}
+#view-antojitos-peruanos .hero p{color:#7d6753;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-antojitos-peruanos .badge{display:inline-block;background:#ffffff;border:1px solid #d64027;color:#d64027;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-antojitos-peruanos .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-antojitos-peruanos .btn{background:#d64027;color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:700;font-size:1.02rem}
+#view-antojitos-peruanos .btn2{background:transparent;border:2px solid #d64027;color:#d64027;text-decoration:none;padding:12px 26px;border-radius:4px;font-weight:700}
+#view-antojitos-peruanos section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-antojitos-peruanos h2{font-family:'Archivo', 'Arial Black', sans-serif;font-size:1.6rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em;}
+#view-antojitos-peruanos .about{color:#7d6753;font-size:1.05rem}
+#view-antojitos-peruanos .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-antojitos-peruanos .svc{background:#ffffff;border:1px solid #f7dfae;border-left:4px solid #d64027;padding:16px;border-radius:4px;font-weight:600}
+#view-antojitos-peruanos .feature{background:#ffffff;border:1px solid #f7dfae;border-radius:4px;padding:28px}
+#view-antojitos-peruanos .feature p{color:#7d6753;margin-bottom:16px}
+#view-antojitos-peruanos input,#view-antojitos-peruanos textarea,#view-antojitos-peruanos select{width:100%;padding:12px;border:1px solid #f7dfae;border-radius:8px;margin-bottom:12px;font:inherit;background:#fff8ec}
+#view-antojitos-peruanos .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f7dfae;flex-wrap:wrap}
+#view-antojitos-peruanos footer{background:#fdeeda;color:#7d6753;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-antojitos-peruanos .thanks{display:none;background:#f7dfae;padding:14px;border-radius:8px;font-weight:600}
+#view-derafael-salon *{box-sizing:border-box;margin:0;padding:0}
+#view-derafael-salon{font-family:'Jost', 'Segoe UI', sans-serif;background:#faf5ef;color:#2e2620;line-height:1.55}
+#view-derafael-salon a{color:inherit}
+#view-derafael-salon .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #e8d8c4;position:sticky;top:0;z-index:5}
+#view-derafael-salon .logo{font-family:'Playfair Display', Georgia, serif;font-weight:700;font-size:1.15rem}
+#view-derafael-salon .callbtn{background:#96613f;color:#fff;text-decoration:none;padding:10px 18px;border-radius:16px;font-weight:700}
+#view-derafael-salon .hero{background:#f2e7d8;padding:56px 20px 48px;text-align:center}
+#view-derafael-salon .hero h1{font-family:'Playfair Display', Georgia, serif;font-size:2.4rem;line-height:1.12;max-width:720px;margin:0 auto 14px}
+#view-derafael-salon .hero p{color:#7d7268;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-derafael-salon .badge{display:inline-block;background:#ffffff;border:1px solid #96613f;color:#96613f;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-derafael-salon .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-derafael-salon .btn{background:#96613f;color:#fff;text-decoration:none;padding:14px 28px;border-radius:16px;font-weight:700;font-size:1.02rem}
+#view-derafael-salon .btn2{background:transparent;border:2px solid #96613f;color:#96613f;text-decoration:none;padding:12px 26px;border-radius:16px;font-weight:700}
+#view-derafael-salon section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-derafael-salon h2{font-family:'Playfair Display', Georgia, serif;font-size:1.6rem;margin-bottom:14px;}
+#view-derafael-salon .about{color:#7d7268;font-size:1.05rem}
+#view-derafael-salon .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-derafael-salon .svc{background:#ffffff;border:1px solid #e8d8c4;border-left:4px solid #96613f;padding:16px;border-radius:16px;font-weight:600}
+#view-derafael-salon .feature{background:#ffffff;border:1px solid #e8d8c4;border-radius:16px;padding:28px}
+#view-derafael-salon .feature p{color:#7d7268;margin-bottom:16px}
+#view-derafael-salon input,#view-derafael-salon textarea,#view-derafael-salon select{width:100%;padding:12px;border:1px solid #e8d8c4;border-radius:8px;margin-bottom:12px;font:inherit;background:#faf5ef}
+#view-derafael-salon .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #e8d8c4;flex-wrap:wrap}
+#view-derafael-salon footer{background:#f2e7d8;color:#7d7268;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-derafael-salon .thanks{display:none;background:#e8d8c4;padding:14px;border-radius:8px;font-weight:600}
+#view-carlos-kitchen *{box-sizing:border-box;margin:0;padding:0}
+#view-carlos-kitchen{font-family:'Segoe UI', Verdana, sans-serif;background:#fdf3e7;color:#33261a;line-height:1.55}
+#view-carlos-kitchen a{color:inherit}
+#view-carlos-kitchen .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f2d5ae;position:sticky;top:0;z-index:5}
+#view-carlos-kitchen .logo{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:1.15rem}
+#view-carlos-kitchen .callbtn{background:#2563a8;color:#fff;text-decoration:none;padding:10px 18px;border-radius:16px;font-weight:700}
+#view-carlos-kitchen .hero{background:#fbe9d2;padding:56px 20px 48px;text-align:center}
+#view-carlos-kitchen .hero h1{font-family:Georgia, 'Times New Roman', serif;font-size:2.4rem;line-height:1.12;max-width:720px;margin:0 auto 14px}
+#view-carlos-kitchen .hero p{color:#7d6753;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-carlos-kitchen .badge{display:inline-block;background:#ffffff;border:1px solid #2563a8;color:#2563a8;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-carlos-kitchen .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-carlos-kitchen .btn{background:#2563a8;color:#fff;text-decoration:none;padding:14px 28px;border-radius:16px;font-weight:700;font-size:1.02rem}
+#view-carlos-kitchen .btn2{background:transparent;border:2px solid #2563a8;color:#2563a8;text-decoration:none;padding:12px 26px;border-radius:16px;font-weight:700}
+#view-carlos-kitchen section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-carlos-kitchen h2{font-family:Georgia, 'Times New Roman', serif;font-size:1.6rem;margin-bottom:14px;}
+#view-carlos-kitchen .about{color:#7d6753;font-size:1.05rem}
+#view-carlos-kitchen .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-carlos-kitchen .svc{background:#ffffff;border:1px solid #f2d5ae;border-left:4px solid #2563a8;padding:16px;border-radius:16px;font-weight:600}
+#view-carlos-kitchen .feature{background:#ffffff;border:1px solid #f2d5ae;border-radius:16px;padding:28px}
+#view-carlos-kitchen .feature p{color:#7d6753;margin-bottom:16px}
+#view-carlos-kitchen input,#view-carlos-kitchen textarea,#view-carlos-kitchen select{width:100%;padding:12px;border:1px solid #f2d5ae;border-radius:8px;margin-bottom:12px;font:inherit;background:#fdf3e7}
+#view-carlos-kitchen .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f2d5ae;flex-wrap:wrap}
+#view-carlos-kitchen footer{background:#fbe9d2;color:#7d6753;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-carlos-kitchen .thanks{display:none;background:#f2d5ae;padding:14px;border-radius:8px;font-weight:600}
+#view-tacos-el-potosino *{box-sizing:border-box;margin:0;padding:0}
+#view-tacos-el-potosino{font-family:'Inter', 'Segoe UI', sans-serif;background:#171310;color:#fdf6ec;line-height:1.55}
+#view-tacos-el-potosino a{color:inherit}
+#view-tacos-el-potosino .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#211b16;border-bottom:1px solid #3a2f24;position:sticky;top:0;z-index:5}
+#view-tacos-el-potosino .logo{font-family:'Archivo', 'Arial Black', sans-serif;font-weight:700;font-size:1.15rem}
+#view-tacos-el-potosino .callbtn{background:#e4572e;color:#fff;text-decoration:none;padding:10px 18px;border-radius:4px;font-weight:700}
+#view-tacos-el-potosino .hero{background:#211b16;padding:56px 20px 48px;text-align:center}
+#view-tacos-el-potosino .hero h1{font-family:'Archivo', 'Arial Black', sans-serif;font-size:2.4rem;line-height:1.12;text-transform:uppercase;letter-spacing:.04em;max-width:720px;margin:0 auto 14px}
+#view-tacos-el-potosino .hero p{color:#b8a88f;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-tacos-el-potosino .badge{display:inline-block;background:#211b16;border:1px solid #e4572e;color:#e4572e;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-tacos-el-potosino .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-tacos-el-potosino .btn{background:#e4572e;color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:700;font-size:1.02rem}
+#view-tacos-el-potosino .btn2{background:transparent;border:2px solid #e4572e;color:#e4572e;text-decoration:none;padding:12px 26px;border-radius:4px;font-weight:700}
+#view-tacos-el-potosino section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-tacos-el-potosino h2{font-family:'Archivo', 'Arial Black', sans-serif;font-size:1.6rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em;}
+#view-tacos-el-potosino .about{color:#b8a88f;font-size:1.05rem}
+#view-tacos-el-potosino .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-tacos-el-potosino .svc{background:#211b16;border:1px solid #3a2f24;border-left:4px solid #e4572e;padding:16px;border-radius:4px;font-weight:600}
+#view-tacos-el-potosino .feature{background:#211b16;border:1px solid #3a2f24;border-radius:4px;padding:28px}
+#view-tacos-el-potosino .feature p{color:#b8a88f;margin-bottom:16px}
+#view-tacos-el-potosino input,#view-tacos-el-potosino textarea,#view-tacos-el-potosino select{width:100%;padding:12px;border:1px solid #3a2f24;border-radius:8px;margin-bottom:12px;font:inherit;background:#171310}
+#view-tacos-el-potosino .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #3a2f24;flex-wrap:wrap}
+#view-tacos-el-potosino footer{background:#211b16;color:#b8a88f;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-tacos-el-potosino .thanks{display:none;background:#3a2f24;padding:14px;border-radius:8px;font-weight:600}
+#view-eleganza-med-spa *{box-sizing:border-box;margin:0;padding:0}
+#view-eleganza-med-spa{font-family:'Jost', 'Segoe UI', sans-serif;background:#faf6f1;color:#2b2118;line-height:1.55}
+#view-eleganza-med-spa a{color:inherit}
+#view-eleganza-med-spa .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #e8dcc8;position:sticky;top:0;z-index:5}
+#view-eleganza-med-spa .logo{font-family:'Playfair Display', Georgia, serif;font-weight:700;font-size:1.15rem}
+#view-eleganza-med-spa .callbtn{background:#b08d57;color:#fff;text-decoration:none;padding:10px 18px;border-radius:16px;font-weight:700}
+#view-eleganza-med-spa .hero{background:#f1e7d7;padding:56px 20px 48px;text-align:center}
+#view-eleganza-med-spa .hero h1{font-family:'Playfair Display', Georgia, serif;font-size:2.4rem;line-height:1.12;max-width:720px;margin:0 auto 14px}
+#view-eleganza-med-spa .hero p{color:#7a6a5c;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-eleganza-med-spa .badge{display:inline-block;background:#ffffff;border:1px solid #b08d57;color:#b08d57;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-eleganza-med-spa .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-eleganza-med-spa .btn{background:#b08d57;color:#fff;text-decoration:none;padding:14px 28px;border-radius:16px;font-weight:700;font-size:1.02rem}
+#view-eleganza-med-spa .btn2{background:transparent;border:2px solid #b08d57;color:#b08d57;text-decoration:none;padding:12px 26px;border-radius:16px;font-weight:700}
+#view-eleganza-med-spa section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-eleganza-med-spa h2{font-family:'Playfair Display', Georgia, serif;font-size:1.6rem;margin-bottom:14px;}
+#view-eleganza-med-spa .about{color:#7a6a5c;font-size:1.05rem}
+#view-eleganza-med-spa .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-eleganza-med-spa .svc{background:#ffffff;border:1px solid #e8dcc8;border-left:4px solid #b08d57;padding:16px;border-radius:16px;font-weight:600}
+#view-eleganza-med-spa .feature{background:#ffffff;border:1px solid #e8dcc8;border-radius:16px;padding:28px}
+#view-eleganza-med-spa .feature p{color:#7a6a5c;margin-bottom:16px}
+#view-eleganza-med-spa input,#view-eleganza-med-spa textarea,#view-eleganza-med-spa select{width:100%;padding:12px;border:1px solid #e8dcc8;border-radius:8px;margin-bottom:12px;font:inherit;background:#faf6f1}
+#view-eleganza-med-spa .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #e8dcc8;flex-wrap:wrap}
+#view-eleganza-med-spa footer{background:#f1e7d7;color:#7a6a5c;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-eleganza-med-spa .thanks{display:none;background:#e8dcc8;padding:14px;border-radius:8px;font-weight:600}
+#view-ilios-medical-spa *{box-sizing:border-box;margin:0;padding:0}
+#view-ilios-medical-spa{font-family:'Jost', 'Segoe UI', sans-serif;background:#fdfaf3;color:#33302a;line-height:1.55}
+#view-ilios-medical-spa a{color:inherit}
+#view-ilios-medical-spa .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f3e9c8;position:sticky;top:0;z-index:5}
+#view-ilios-medical-spa .logo{font-family:'Playfair Display', Georgia, serif;font-weight:700;font-size:1.15rem}
+#view-ilios-medical-spa .callbtn{background:#c9a227;color:#fff;text-decoration:none;padding:10px 18px;border-radius:16px;font-weight:700}
+#view-ilios-medical-spa .hero{background:#f7efdb;padding:56px 20px 48px;text-align:center}
+#view-ilios-medical-spa .hero h1{font-family:'Playfair Display', Georgia, serif;font-size:2.4rem;line-height:1.12;max-width:720px;margin:0 auto 14px}
+#view-ilios-medical-spa .hero p{color:#857f72;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-ilios-medical-spa .badge{display:inline-block;background:#ffffff;border:1px solid #c9a227;color:#c9a227;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-ilios-medical-spa .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-ilios-medical-spa .btn{background:#c9a227;color:#fff;text-decoration:none;padding:14px 28px;border-radius:16px;font-weight:700;font-size:1.02rem}
+#view-ilios-medical-spa .btn2{background:transparent;border:2px solid #c9a227;color:#c9a227;text-decoration:none;padding:12px 26px;border-radius:16px;font-weight:700}
+#view-ilios-medical-spa section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-ilios-medical-spa h2{font-family:'Playfair Display', Georgia, serif;font-size:1.6rem;margin-bottom:14px;}
+#view-ilios-medical-spa .about{color:#857f72;font-size:1.05rem}
+#view-ilios-medical-spa .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-ilios-medical-spa .svc{background:#ffffff;border:1px solid #f3e9c8;border-left:4px solid #c9a227;padding:16px;border-radius:16px;font-weight:600}
+#view-ilios-medical-spa .feature{background:#ffffff;border:1px solid #f3e9c8;border-radius:16px;padding:28px}
+#view-ilios-medical-spa .feature p{color:#857f72;margin-bottom:16px}
+#view-ilios-medical-spa input,#view-ilios-medical-spa textarea,#view-ilios-medical-spa select{width:100%;padding:12px;border:1px solid #f3e9c8;border-radius:8px;margin-bottom:12px;font:inherit;background:#fdfaf3}
+#view-ilios-medical-spa .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f3e9c8;flex-wrap:wrap}
+#view-ilios-medical-spa footer{background:#f7efdb;color:#857f72;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-ilios-medical-spa .thanks{display:none;background:#f3e9c8;padding:14px;border-radius:8px;font-weight:600}
+#view-nordahl-automotive *{box-sizing:border-box;margin:0;padding:0}
+#view-nordahl-automotive{font-family:'Segoe UI', Verdana, sans-serif;background:#f4f5f2;color:#23282a;line-height:1.55}
+#view-nordahl-automotive a{color:inherit}
+#view-nordahl-automotive .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #d5dde0;position:sticky;top:0;z-index:5}
+#view-nordahl-automotive .logo{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:1.15rem}
+#view-nordahl-automotive .callbtn{background:#31556e;color:#fff;text-decoration:none;padding:10px 18px;border-radius:16px;font-weight:700}
+#view-nordahl-automotive .hero{background:#e7ebea;padding:56px 20px 48px;text-align:center}
+#view-nordahl-automotive .hero h1{font-family:Georgia, 'Times New Roman', serif;font-size:2.4rem;line-height:1.12;max-width:720px;margin:0 auto 14px}
+#view-nordahl-automotive .hero p{color:#687174;font-size:1.12rem;max-width:560px;margin:0 auto 22px}
+#view-nordahl-automotive .badge{display:inline-block;background:#ffffff;border:1px solid #31556e;color:#31556e;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;font-size:.92rem}
+#view-nordahl-automotive .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#view-nordahl-automotive .btn{background:#31556e;color:#fff;text-decoration:none;padding:14px 28px;border-radius:16px;font-weight:700;font-size:1.02rem}
+#view-nordahl-automotive .btn2{background:transparent;border:2px solid #31556e;color:#31556e;text-decoration:none;padding:12px 26px;border-radius:16px;font-weight:700}
+#view-nordahl-automotive section{max-width:880px;margin:0 auto;padding:44px 20px}
+#view-nordahl-automotive h2{font-family:Georgia, 'Times New Roman', serif;font-size:1.6rem;margin-bottom:14px;}
+#view-nordahl-automotive .about{color:#687174;font-size:1.05rem}
+#view-nordahl-automotive .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+#view-nordahl-automotive .svc{background:#ffffff;border:1px solid #d5dde0;border-left:4px solid #31556e;padding:16px;border-radius:16px;font-weight:600}
+#view-nordahl-automotive .feature{background:#ffffff;border:1px solid #d5dde0;border-radius:16px;padding:28px}
+#view-nordahl-automotive .feature p{color:#687174;margin-bottom:16px}
+#view-nordahl-automotive input,#view-nordahl-automotive textarea,#view-nordahl-automotive select{width:100%;padding:12px;border:1px solid #d5dde0;border-radius:8px;margin-bottom:12px;font:inherit;background:#f4f5f2}
+#view-nordahl-automotive .info .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d5dde0;flex-wrap:wrap}
+#view-nordahl-automotive footer{background:#e7ebea;color:#687174;text-align:center;padding:28px 20px;font-size:.88rem}
+#view-nordahl-automotive .thanks{display:none;background:#d5dde0;padding:14px;border-radius:8px;font-weight:600}</style></head><body>
+<div class="view" id="view-home">
+<h1>Free example websites — built for local businesses in the Salt Lake valley</h1>
+<p class="sub">Each of these one-page sites was built free, personalized to that business — its services, colors and the booking or ordering feature it was missing.</p>
+<div class="grid"><a class="card" href="bon-nails/"><div class="sw" style="background:#b4526e"></div><h3>Bon Nails</h3><p>Nail Salon · Taylorsville</p><p class="t">The nail salon Taylorsville drives 25 minutes for.</p></a><a class="card" href="panaderia-alicias/"><div class="sw" style="background:#c0392b"></div><h3>Panaderia Alicia&#x27;s</h3><p>Mexican Bakery · West Valley City</p><p class="t">Pan dulce fresh every morning — and custom cakes worth planning a party around.</p></a><a class="card" href="oish-barber-shop/"><div class="sw" style="background:#c8a24a"></div><h3>Oish Barber Shop</h3><p>Barbershop · West Valley City</p><p class="t">West Valley&#x27;s 5-star barbershop — one site, every barber, one booking link.</p></a><a class="card" href="antojitos-peruanos/"><div class="sw" style="background:#d64027"></div><h3>Antojitos Peruanos en Utah</h3><p>Peruvian Restaurant · West Valley City</p><p class="t">Utah&#x27;s Peruvian kitchen — lomo saltado, ceviche and 833 reviews behind it.</p></a><a class="card" href="derafael-salon/"><div class="sw" style="background:#96613f"></div><h3>De&#x27;Rafael Salon</h3><p>Hair Salon · Taylorsville</p><p class="t">Hair, color and styling on Redwood Road — with prices in writing.</p></a><a class="card" href="carlos-kitchen/"><div class="sw" style="background:#2563a8"></div><h3>Carlos&#x27;s Kitchen</h3><p>Salvadoran Restaurant · West Valley City</p><p class="t">Pupusas and Salvadoran home cooking in West Valley City.</p></a><a class="card" href="tacos-el-potosino/"><div class="sw" style="background:#e4572e"></div><h3>Tacos El Potosino</h3><p>Taco Stand &amp; Catering · Salt Lake City</p><p class="t">Downtown&#x27;s 5-star tacos — and catering for weddings and film sets.</p></a><a class="card" href="eleganza-med-spa/"><div class="sw" style="background:#b08d57"></div><h3>Eleganza Med Spa</h3><p>Med Spa · Sandy</p><p class="t">Botox, skin and laser care in Sandy — book in one tap.</p></a><a class="card" href="ilios-medical-spa/"><div class="sw" style="background:#c9a227"></div><h3>Ilios Medical Spa</h3><p>Med Spa · Sandy</p><p class="t">Injectables, laser and facials — a Sandy med spa that feels like sunlight.</p></a><a class="card" href="nordahl-automotive/"><div class="sw" style="background:#31556e"></div><h3>Nordahl Automotive</h3><p>Auto Repair · Murray</p><p class="t">25 years of honest auto repair in Murray.</p></a></div></div>
+<div class="view" id="view-bon-nails" hidden>
+<header class="top"><div class="logo">Bon Nails</div><a class="callbtn" href="tel:+18012722838">Call (801) 272-2838</a></header>
+<div class="hero"><span class="badge">4.6 ★ · 216 Google reviews</span><h1>The nail salon Taylorsville drives 25 minutes for.</h1><p>Nail Salon · Taylorsville, Utah · 2969 W 4700 S, Taylorsville, UT 84129</p>
+<div class="cta"><a class="btn" href="tel:+18012722838">Call (801) 272-2838</a><a class="btn2" href="#book">Book your appointment</a></div></div>
+<section><h2>About</h2><p class="about">216 reviews at 4.6 stars, clients who have come for years and drive across the valley to get here — and no website, no price list, no online booking anywhere. This build gives Bon Nails all three, in the soft, polished style its regulars expect.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Manicures</div>
+<div class="svc">Pedicures</div>
+<div class="svc">Gel &amp; acrylic</div>
+<div class="svc">Nail art</div>
+<div class="svc">Kids&#x27; services</div>
+<div class="svc">Walk-ins welcome</div></div></section>
+<section id="book"><div class="feature"><h2>Book your appointment</h2><p>Request a time online — we&#x27;ll confirm by text or call.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Bon Nails will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>2969 W 4700 S, Taylorsville, UT 84129</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18012722838">(801) 272-2838</a></span></div><div class="row"><strong>Hours</strong><span>Mon–Sat 10 AM–7 PM</span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Bon+Nails+Taylorsville+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Bon Nails. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-panaderia-alicias" hidden>
+<header class="top"><div class="logo">Panaderia Alicia&#x27;s</div><a class="callbtn" href="tel:+18018400862">Call (801) 840-0862</a></header>
+<div class="hero"><span class="badge">Hundreds of Google reviews</span><h1>Pan dulce fresh every morning — and custom cakes worth planning a party around.</h1><p>Mexican Bakery · West Valley City, Utah · 4936 W 3500 S, West Valley City, UT</p>
+<div class="cta"><a class="btn" href="tel:+18018400862">Call (801) 840-0862</a><a class="btn2" href="#book">Order a custom cake</a></div></div>
+<section><h2>About</h2><p class="about">Family-owned since 2004, Alicia&#x27;s bakes the pan dulce West Valley starts its day with — and the quinceañera and wedding cakes it celebrates with. Today those cake orders can only start with a walk-in or a phone call. This build gives them a gallery and an inquiry form.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Pan dulce &amp; conchas</div>
+<div class="svc">Tres leches cakes</div>
+<div class="svc">Custom quinceañera cakes</div>
+<div class="svc">Wedding cakes</div>
+<div class="svc">Fresh bread daily</div>
+<div class="svc">Two locations — WVC &amp; West Jordan</div></div></section>
+<section id="book"><div class="feature"><h2>Order a custom cake</h2><p>Tell us the date, the occasion and servings — we&#x27;ll call back with designs and pricing.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Panaderia Alicia&#x27;s will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>4936 W 3500 S, West Valley City, UT</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18018400862">(801) 840-0862</a></span></div><div class="row"><strong>Hours</strong><span>Open daily 5:30 AM–9 PM</span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Panaderia+Alicia&#x27;s+West+Valley+City+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Panaderia Alicia&#x27;s. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-oish-barber-shop" hidden>
+<header class="top"><div class="logo">Oish Barber Shop</div><a class="callbtn" href="tel:+18018404856">Call (801) 840-4856</a></header>
+<div class="hero"><span class="badge">5.0 ★ · 223 reviews</span><h1>West Valley&#x27;s 5-star barbershop — one site, every barber, one booking link.</h1><p>Barbershop · West Valley City, Utah · 3666 W 3500 S, West Valley City, UT 84120</p>
+<div class="cta"><a class="btn" href="tel:+18018404856">Call (801) 840-4856</a><a class="btn2" href="#book">Book your chair</a></div></div>
+<section><h2>About</h2><p class="about">223 reviews at a perfect 5.0 — but bookings are scattered across each barber&#x27;s own page and the shop&#x27;s listing points at Facebook. This build pulls it together: the crew, the cuts, the prices, and one booking button for the whole shop.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Haircuts</div>
+<div class="svc">Fades &amp; tapers</div>
+<div class="svc">Beard trims</div>
+<div class="svc">Hot towel shaves</div>
+<div class="svc">Kids&#x27; cuts</div>
+<div class="svc">Book by barber</div></div></section>
+<section id="book"><div class="feature"><h2>Book your chair</h2><p>Pick your barber and your time — all in one place.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Oish Barber Shop will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>3666 W 3500 S, West Valley City, UT 84120</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18018404856">(801) 840-4856</a></span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Oish+Barber+Shop+West+Valley+City+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Oish Barber Shop. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-antojitos-peruanos" hidden>
+<header class="top"><div class="logo">Antojitos Peruanos en Utah</div><a class="callbtn" href="tel:+18016620313">Call (801) 662-0313</a></header>
+<div class="hero"><span class="badge">4.1 ★ · 833 Google reviews</span><h1>Utah&#x27;s Peruvian kitchen — lomo saltado, ceviche and 833 reviews behind it.</h1><p>Peruvian Restaurant · West Valley City, Utah · 1557 W 3500 S, West Valley City, UT</p>
+<div class="cta"><a class="btn" href="tel:+18016620313">Call (801) 662-0313</a><a class="btn2" href="#book">Call to order</a></div></div>
+<section><h2>About</h2><p class="about">With 833 Google reviews, Antojitos Peruanos is one of the most-reviewed Peruvian restaurants in Utah — yet its menu lives on DoorDash and scraper sites that capture its search traffic. This build takes that traffic back: full menu, click-to-call, directions.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Ceviche</div>
+<div class="svc">Lomo saltado</div>
+<div class="svc">Pollo a la brasa</div>
+<div class="svc">Peruvian classics</div>
+<div class="svc">Family platters</div>
+<div class="svc">Takeout &amp; dine-in</div></div></section>
+<section id="book"><div class="feature"><h2>Call to order</h2><p>Order direct by phone — no middleman markup, no waiting on an app.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Antojitos Peruanos en Utah will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>1557 W 3500 S, West Valley City, UT</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18016620313">(801) 662-0313</a></span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Antojitos+Peruanos+en+Utah+West+Valley+City+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Antojitos Peruanos en Utah. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-derafael-salon" hidden>
+<header class="top"><div class="logo">De&#x27;Rafael Salon</div><a class="callbtn" href="tel:+18017596239">Call (801) 759-6239</a></header>
+<div class="hero"><span class="badge">4.1 ★ · 156 Google reviews</span><h1>Hair, color and styling on Redwood Road — with prices in writing.</h1><p>Hair Salon · Taylorsville, Utah · 4885 S Redwood Rd, Taylorsville, UT 84123</p>
+<div class="cta"><a class="btn" href="tel:+18017596239">Call (801) 759-6239</a><a class="btn2" href="#book">Book &amp; see prices first</a></div></div>
+<section><h2>About</h2><p class="about">156 reviews and a busy book, but no website and no published prices — and reviewers keep asking what things cost. This build answers that up front: a clear service menu with prices in writing, and booking one tap away.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Cuts &amp; styling</div>
+<div class="svc">Color &amp; highlights</div>
+<div class="svc">Blowouts</div>
+<div class="svc">Special occasions</div>
+<div class="svc">Consultations</div>
+<div class="svc">Published price list</div></div></section>
+<section id="book"><div class="feature"><h2>Book &amp; see prices first</h2><p>Check the price list, then book — no surprises at the chair.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — De&#x27;Rafael Salon will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>4885 S Redwood Rd, Taylorsville, UT 84123</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18017596239">(801) 759-6239</a></span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/De&#x27;Rafael+Salon+Taylorsville+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for De&#x27;Rafael Salon. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-carlos-kitchen" hidden>
+<header class="top"><div class="logo">Carlos&#x27;s Kitchen</div><a class="callbtn" href="tel:+18019690752">Call (801) 969-0752</a></header>
+<div class="hero"><span class="badge">4.0 ★ · 413 Google reviews</span><h1>Pupusas and Salvadoran home cooking in West Valley City.</h1><p>Salvadoran Restaurant · West Valley City, Utah · 4247 W 3500 S, West Valley City, UT</p>
+<div class="cta"><a class="btn" href="tel:+18019690752">Call (801) 969-0752</a><a class="btn2" href="#book">Call for takeout</a></div></div>
+<section><h2>About</h2><p class="about">413 Google reviews and a loyal takeout crowd — but the listing&#x27;s &#x27;website&#x27; is just a Facebook page, and the menu only exists on scraper sites. This build gives Carlos&#x27;s Kitchen its real menu, hours and click-to-call in one place.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Pupusas</div>
+<div class="svc">Salvadoran plates</div>
+<div class="svc">Soups &amp; stews</div>
+<div class="svc">Takeout</div>
+<div class="svc">Family meals</div>
+<div class="svc">Daily specials</div></div></section>
+<section id="book"><div class="feature"><h2>Call for takeout</h2><p>Your pupusas, hot and ready — order direct from the kitchen.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Carlos&#x27;s Kitchen will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>4247 W 3500 S, West Valley City, UT</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18019690752">(801) 969-0752</a></span></div><div class="row"><strong>Hours</strong><span>Closed Mondays</span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Carlos&#x27;s+Kitchen+West+Valley+City+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Carlos&#x27;s Kitchen. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-tacos-el-potosino" hidden>
+<header class="top"><div class="logo">Tacos El Potosino</div><a class="callbtn" href="tel:+18015035537">Call (801) 503-5537</a></header>
+<div class="hero"><span class="badge">5.0 ★ · 142 Google reviews</span><h1>Downtown&#x27;s 5-star tacos — and catering for weddings and film sets.</h1><p>Taco Stand &amp; Catering · Salt Lake City, Utah · 125 S State St, Salt Lake City, UT</p>
+<div class="cta"><a class="btn" href="tel:+18015035537">Call (801) 503-5537</a><a class="btn2" href="#book">Book catering</a></div></div>
+<section><h2>About</h2><p class="about">A perfect 5.0 across 142 reviews, served from a stand outside the federal building downtown. Reviewers already book El Potosino for weddings and film productions by phone — this build adds the catering page and inquiry form that business deserves.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Street tacos</div>
+<div class="svc">Downtown lunch</div>
+<div class="svc">Wedding catering</div>
+<div class="svc">Film &amp; event catering</div>
+<div class="svc">Group orders</div>
+<div class="svc">Mon–Fri service</div></div></section>
+<section id="book"><div class="feature"><h2>Book catering</h2><p>Weddings, shoots and office events — tell us the date and headcount.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Tacos El Potosino will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>125 S State St, Salt Lake City, UT</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18015035537">(801) 503-5537</a></span></div><div class="row"><strong>Hours</strong><span>Mon–Fri daytime · Closed weekends</span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Tacos+El+Potosino+Salt+Lake+City+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Tacos El Potosino. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-eleganza-med-spa" hidden>
+<header class="top"><div class="logo">Eleganza Med Spa</div><a class="callbtn" href="tel:+13852757565">Call (385) 275-7565</a></header>
+<div class="hero"><span class="badge">4.8 ★ · 39 Google reviews</span><h1>Botox, skin and laser care in Sandy — book in one tap.</h1><p>Med Spa · Sandy, Utah · 10275 S 1300 E, Sandy, UT 84094</p>
+<div class="cta"><a class="btn" href="tel:+13852757565">Call (385) 275-7565</a><a class="btn2" href="#book">Book your appointment online</a></div></div>
+<section><h2>About</h2><p class="about">Eleganza&#x27;s clients name their injector, Sudi, in review after review — 39 Google reviews at 4.8 stars, earned entirely by word of mouth. This page gives that reputation a home of its own, with booking up front instead of buried in a marketplace listing.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Botox &amp; injectables</div>
+<div class="svc">Microneedling</div>
+<div class="svc">Chemical peels</div>
+<div class="svc">Laser hair removal</div>
+<div class="svc">Skin rejuvenation</div>
+<div class="svc">Consultations</div></div></section>
+<section id="book"><div class="feature"><h2>Book your appointment online</h2><p>Pick a service and a time — no phone tag, no marketplace middleman.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Eleganza Med Spa will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>10275 S 1300 E, Sandy, UT 84094</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+13852757565">(385) 275-7565</a></span></div><div class="row"><strong>Hours</strong><span>Mon–Thu 9–6 · Fri 9–4</span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Eleganza+Med+Spa+Sandy+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Eleganza Med Spa. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-ilios-medical-spa" hidden>
+<header class="top"><div class="logo">Ilios Medical Spa</div><a class="callbtn" href="tel:+13853085621">Call (385) 308-5621</a></header>
+<div class="hero"><span class="badge">4.9 ★ · Google &amp; Groupon reviewers</span><h1>Injectables, laser and facials — a Sandy med spa that feels like sunlight.</h1><p>Med Spa · Sandy, Utah · 580 E 9400 S Ste 111, Sandy, UT 84070</p>
+<div class="cta"><a class="btn" href="tel:+13853085621">Call (385) 308-5621</a><a class="btn2" href="#book">Request an appointment</a></div></div>
+<section><h2>About</h2><p class="about">Led by injector Madi, Ilios holds a 4.9-star rating across Google and Groupon. Clients love the results; they just need a working website to find them on. This build puts services, pricing questions and booking one tap away.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Botox</div>
+<div class="svc">Dermal fillers</div>
+<div class="svc">Laser hair removal</div>
+<div class="svc">Facials</div>
+<div class="svc">Microneedling</div>
+<div class="svc">Skin treatments</div></div></section>
+<section id="book"><div class="feature"><h2>Request an appointment</h2><p>Tell us what you&#x27;re interested in and we&#x27;ll confirm your time by text.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Ilios Medical Spa will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>580 E 9400 S Ste 111, Sandy, UT 84070</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+13853085621">(385) 308-5621</a></span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Ilios+Medical+Spa+Sandy+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Ilios Medical Spa. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div><div class="view" id="view-nordahl-automotive" hidden>
+<header class="top"><div class="logo">Nordahl Automotive</div><a class="callbtn" href="tel:+18012680464">Call (801) 268-0464</a></header>
+<div class="hero"><span class="badge">4.9 ★ · 56 Google reviews</span><h1>25 years of honest auto repair in Murray.</h1><p>Auto Repair · Murray, Utah · 5660 S 300 W, Murray, UT 84107</p>
+<div class="cta"><a class="btn" href="tel:+18012680464">Call (801) 268-0464</a><a class="btn2" href="#book">Request a quote</a></div></div>
+<section><h2>About</h2><p class="about">Owner Ted Nordahl has run this shop for 25 years; families in reviews have trusted him for 20 of them. All of that trust is word-of-mouth today — invisible to anyone searching cold. This build makes it visible: the reviews, the services, one tap to call.</p></section>
+<section><h2>Services</h2><div class="grid"><div class="svc">Diagnostics</div>
+<div class="svc">Brakes</div>
+<div class="svc">Engine repair</div>
+<div class="svc">Maintenance</div>
+<div class="svc">Inspections</div>
+<div class="svc">Honest estimates</div></div></section>
+<section id="book"><div class="feature"><h2>Request a quote</h2><p>Tell us what your car is doing — we&#x27;ll call back with next steps.</p>
+<form onsubmit="event.preventDefault();this.querySelector('.thanks').style.display='block';">
+<input required placeholder="Your name"><input required type="tel" placeholder="Your phone"><textarea placeholder="What do you need?"></textarea>
+<button class="btn" style="border:none;cursor:pointer;width:100%">Send request</button>
+<div class="thanks">Thanks — Nordahl Automotive will get back to you shortly. (Demo form)</div></form></div></section>
+<section class="info"><h2>Visit us</h2>
+<div class="row"><strong>Address</strong><span>5660 S 300 W, Murray, UT 84107</span></div>
+<div class="row"><strong>Phone</strong><span><a href="tel:+18012680464">(801) 268-0464</a></span></div>
+<div class="row"><strong>Directions</strong><span><a href="https://www.google.com/maps/search/Nordahl+Automotive+Murray+UT" target="_blank" rel="noopener">Open in Google Maps</a></span></div></section>
+<footer>Free example website built for Nordahl Automotive. Final version customized with the owner — services, prices and hours confirmed before launch.</footer>
+</div>
+<script>
+function route(){var h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.hidden=true);
+var el=document.getElementById('view-'+h)||document.getElementById('view-home');el.hidden=false;window.scrollTo(0,0);
+if(h!=='home'&&document.getElementById('view-'+h)){if(!el.querySelector('.backbar')){var b=document.createElement('div');b.className='backbar';b.innerHTML='<a href="#home">&larr; All example builds</a>';el.prepend(b);}}}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('#view-home a.card').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();location.hash=a.getAttribute('href').replace('/','');});});
+</script></body></html>
