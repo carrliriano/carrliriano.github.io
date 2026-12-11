@@ -139,7 +139,9 @@ a { color: var(--accent); }
 .meta { color: var(--muted); font-size: 13px; margin: 2px 2px 10px; }
 .meta strong { color: var(--ink); font-weight: 600; }
 /* --- Catalog: iOS grouped cards --- */
-.grid { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 14px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.rail { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 14px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.row-h { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -.015em; margin: 16px 0 2px; }
+.row-h:first-child { margin-top: 4px; }
 .tile { flex: 0 0 auto; width: 128px; scroll-snap-align: start; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: var(--ink); font: inherit; border-radius: 10px; }
 .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tile:active { opacity: .8; }
@@ -536,7 +538,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
   <body>
     <div class="wrap">
       <header class="nav">
-        <div class="nav-row"><span class="brand-lockup"><img class="brand-icon" src="icon-512.png" alt="" width="34" height="34" onerror="this.style.display='none'" /><h1 class="brand">where <span class="brand-to">to</span> <span class="brand-dest">where</span></h1></span><span class="nav-pill">All Countries · Any Way</span></div>
+        <div class="nav-row"><span class="brand-lockup"><img class="brand-icon" src="icon-512.png" alt="" width="34" height="34" onerror="this.style.display='none'" /><h1 class="brand">where <span class="brand-to">to</span> <span class="brand-dest">where</span></h1></span></div>
         <div class="searchrow" role="search">
           <label class="search" for="q">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -556,6 +558,20 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
           <label class="svc-filter">Service
             <select id="serviceFilter" aria-label="Only show titles available on a service">
               <option value="">All services</option>
+            </select>
+          </label>
+          <label class="svc-filter">Country
+            <select id="countryFilter" aria-label="Only show titles available in a country">
+              <option value="">All countries</option>
+            </select>
+          </label>
+          <label class="svc-filter">Way
+            <select id="wayFilter" aria-label="Only show titles available a certain way">
+              <option value="">Any way</option>
+              <option value="s">Stream</option>
+              <option value="f">Free</option>
+              <option value="r">Rent</option>
+              <option value="b">Buy</option>
             </select>
           </label>
           <button type="button" id="donateBtn" class="donate-btn" aria-expanded="false">Donate ❤️</button>
@@ -864,7 +880,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
       // Availability sources covering each country (same rules as the engine below):
       // JustWatch = all 6, Streaming Availability = US/UK/ES/MX, Watchmode = US/UK/ES.
       var COVERAGE = { US: 3, UK: 3, ES: 3, UY: 1, MX: 2, CU: 1 };
-      var state = { q: "", kind: "all", service: "" };
+      var state = { q: "", kind: "all", service: "", country: "", way: "" };
       var grid = document.getElementById("grid");
       var meta = document.getElementById("meta");
       var empty = document.getElementById("empty");
@@ -1314,11 +1330,29 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         if (pq.year) score += (String(t.year) === pq.year) ? 30 : -25;
         return score;
       }
+      function titleInCountry(t, code) {
+        if (!t.avail) return false;
+        var keys = (code === "GB" || code === "UK") ? ["GB", "UK"] : [code];
+        return keys.some(function (k) {
+          var a = t.avail[k];
+          return !!a && ["s", "f", "r", "b"].some(function (w) { return a[w] && a[w].length; });
+        });
+      }
+      function titleHasWay(t, way, country) {
+        if (!t.avail) return false;
+        return Object.keys(t.avail).some(function (k) {
+          if (country && k !== country && !(country === "GB" && k === "UK") && !(country === "UK" && k === "GB")) return false;
+          var a = t.avail[k];
+          return !!a && a[way] && a[way].length;
+        });
+      }
       function visibleTitles() {
         var raw = state.q.trim();
         var list = TITLES.filter(function (t) {
           if (state.kind !== "all" && t.kind !== state.kind) return false;
           if (state.service && !titleHasService(t, state.service)) return false;
+          if (state.country && !titleInCountry(t, state.country)) return false;
+          if (state.way && !titleHasWay(t, state.way, state.country)) return false;
           return true;
         });
         if (!raw) return list;
@@ -1357,13 +1391,26 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         var filterNote = document.getElementById("tmdbFilterNote");
         if (filterNote) filterNote.hidden = !state.service;
         var searching = !!state.q.trim();
-        var capped = !searching && list.length > 40;
-        var shownList = capped ? list.slice(0, 40) : list;
-        grid.innerHTML = shownList.map(tileHtml).join("");
+        var anyFilter = searching || !!state.service || !!state.country || !!state.way;
         var rowNote = document.getElementById("rowNote");
-        if (rowNote) {
-          rowNote.hidden = !capped;
-          if (capped) rowNote.textContent = "Showing 40 suggestions of " + list.length + " matches \u2014 the row scrolls sideways; search above to find any title.";
+        if (!anyFilter && state.kind === "all" && list.length) {
+          var rowDefs = [
+            ["Trending", list.slice(0, 40)],
+            ["Movies", list.filter(function (t) { return t.kind === "movie"; }).slice(0, 40)],
+            ["TV shows", list.filter(function (t) { return t.kind === "tv"; }).slice(0, 40)]
+          ];
+          grid.innerHTML = rowDefs.map(function (r) {
+            return '<h3 class="row-h">' + r[0] + '</h3><div class="rail">' + r[1].map(tileHtml).join("") + "</div>";
+          }).join("");
+          if (rowNote) rowNote.hidden = true;
+        } else {
+          var capped = !searching && list.length > 40;
+          var shownList = capped ? list.slice(0, 40) : list;
+          grid.innerHTML = list.length ? '<div class="rail">' + shownList.map(tileHtml).join("") + "</div>" : "";
+          if (rowNote) {
+            rowNote.hidden = !capped;
+            if (capped) rowNote.textContent = "Showing 40 suggestions of " + list.length + " matches \u2014 the row scrolls sideways; search above to find any title.";
+          }
         }
         var livePanelEl = document.getElementById("livePanel");
         if (livePanelEl) livePanelEl.hidden = true;
@@ -1469,6 +1516,41 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         });
         sel.addEventListener("change", function () {
           state.service = sel.value;
+          render();
+        });
+      })();
+      // Country filter: every country with baked availability,
+      // ordered by how many titles carry it (GB/UK folded together).
+      (function () {
+        var sel = document.getElementById("countryFilter");
+        if (!sel) return;
+        var counts = {};
+        TITLES.forEach(function (t) {
+          if (!t.avail) return;
+          Object.keys(t.avail).forEach(function (code) {
+            if (titleInCountry(t, code)) counts[code] = (counts[code] || 0) + 1;
+          });
+        });
+        if (counts.GB && counts.UK) { counts.GB += counts.UK; delete counts.UK; }
+        Object.keys(counts).sort(function (a, b) {
+          return counts[b] - counts[a] || (countryName(a) < countryName(b) ? -1 : 1);
+        }).forEach(function (code) {
+          var o = document.createElement("option");
+          o.value = code;
+          o.textContent = countryName(code) + " (" + counts[code] + ")";
+          sel.appendChild(o);
+        });
+        sel.addEventListener("change", function () {
+          state.country = sel.value;
+          render();
+        });
+      })();
+      // Way filter: Stream / Free / Rent / Buy.
+      (function () {
+        var sel = document.getElementById("wayFilter");
+        if (!sel) return;
+        sel.addEventListener("change", function () {
+          state.way = sel.value;
           render();
         });
       })();
