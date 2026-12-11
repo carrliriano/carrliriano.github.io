@@ -111,7 +111,13 @@ a { color: var(--accent); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .donate-btn { margin-left: auto; border: 1px solid var(--separator); background: var(--fill); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .donate-btn:hover { background: var(--card); }
-.donate-note { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.donate-blurb { margin: 0 16px; color: var(--secondary-label); font-size: 15px; line-height: 1.45; }
+.donate-opts { display: flex; flex-direction: column; gap: 8px; margin: 4px 16px 0; }
+.donate-opt { display: flex; align-items: center; gap: 12px; text-decoration: none; background: var(--fill); color: var(--ink); border-radius: 12px; padding: 12px 14px; }
+.donate-opt:active { opacity: .75; }
+.donate-opt .nm { font-weight: 700; font-size: 16px; }
+.donate-opt .ds { color: var(--muted); font-size: 13px; }
+.donate-opt .chev { margin-left: auto; color: var(--muted); font-size: 22px; line-height: 1; flex: none; }
 /* iOS segmented control */
 .seg { display: inline-flex; border: 0; border-radius: 9px; padding: 2px; background: rgba(118,118,128,.12); flex: 1 1 220px; }
 @media (prefers-color-scheme: dark) { .seg { background: rgba(118,118,128,.24); } }
@@ -546,7 +552,6 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
           <button type="button" id="donateBtn" class="donate-btn" aria-expanded="false">Donate ❤️</button>
         </div>
       </div>
-      <p class="donate-note" id="donateNote" hidden>Donations aren&rsquo;t open yet &mdash; this button starts working the moment they are. Thank you for wanting to support Where to Where.</p>
 
       <p class="meta" id="meta" aria-live="polite">Loading the catalog…</p>
 
@@ -1383,23 +1388,35 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         });
         syncClear();
       })();
-      // Donate button: on the homepage now, payment link lands
-      // later. To make it functional, paste the donation page
-      // URL (Ko-fi, PayPal, Stripe payment link, ...) into
-      // DONATE_URL and the button opens it in a new tab;
-      // while it is empty the button toggles the note under
-      // the toolbar instead.
-      var DONATE_URL = "https://buy.stripe.com/3cI3cweiwaDE1i63oP3Je00";
+      // Donate button: opens a pop-up sheet — the same sheet a
+      // title's Details use — listing the ways to support Where
+      // to Where. Stripe is the only option for now; add an
+      // entry to DONATE_OPTIONS and it appears in the pop-up.
+      var DONATE_OPTIONS = [
+        { name: "Stripe", desc: "Card, Apple Pay, Link and more \u2014 you choose the amount", url: "https://buy.stripe.com/3cI3cweiwaDE1i63oP3Je00" }
+      ];
       (function () {
         var btn = document.getElementById("donateBtn");
-        var note = document.getElementById("donateNote");
         if (!btn) return;
         btn.addEventListener("click", function () {
-          if (DONATE_URL) { window.open(DONATE_URL, "_blank", "noopener"); return; }
-          if (note) {
-            note.hidden = !note.hidden;
-            btn.setAttribute("aria-expanded", String(!note.hidden));
-          }
+          sheetTitle = null;
+          var html = '<div class="sheet-head" style="background:#6a4fd0">';
+          html += '<div><h2 id="sheetTitle">Support Where to Where</h2><p class="k">Free for everyone, kept running by donations</p></div>';
+          html += '<button type="button" class="sheet-close" id="sheetClose" aria-label="Close"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>';
+          html += '<div class="sheet-body">';
+          html += '<p class="donate-blurb">Where to Where costs nothing to use. If it saved you a search today, a donation of any size helps cover the data and hosting that keep it up to date.</p>';
+          html += '<h3 class="sheet-h">Ways to donate</h3><div class="donate-opts">';
+          DONATE_OPTIONS.forEach(function (o) {
+            html += '<a class="donate-opt" href="' + o.url + '" target="_blank" rel="noopener"><span><span class="nm">' + o.name + '</span><br><span class="ds">' + o.desc + '</span></span><span class="chev" aria-hidden="true">\u203a</span></a>';
+          });
+          html += '</div><p class="donate-blurb" style="margin-top:12px">More ways to donate are coming soon.</p>';
+          html += '</div>';
+          sheetContent.innerHTML = html;
+          sheetEl.hidden = false;
+          sheetBackdrop.hidden = false;
+          document.body.classList.add("sheet-open");
+          var closeBtn = document.getElementById("sheetClose");
+          if (closeBtn) closeBtn.focus();
         });
       })();
       // Search service filter: every service in the local catalog, ordered
