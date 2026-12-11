@@ -495,6 +495,10 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
 .sheet-filter { display: flex; align-items: center; gap: 8px; margin: 0 16px 10px; flex-wrap: wrap; }
 .sheet-filter label { font-size: 13px; font-weight: 600; color: var(--muted); }
 .sheet-filter select { flex: 1 1 180px; max-width: 320px; min-height: 38px; }
+.xcheck-note { margin: 12px 16px 0; font-size: 13px; line-height: 1.55; color: var(--secondary-label); }
+.svc-link { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
+.svc-price { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.one-src { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--fill); border-radius: 4px; padding: 0 3px; white-space: nowrap; }
 .svc-summary { margin: 0 16px 10px; font-size: 14px; line-height: 1.55; color: var(--secondary-label); }
 .svc-summary b { color: var(--ink); font-weight: 600; }
 </style>
@@ -972,6 +976,121 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
           return cell && ((cell.s || []).length || (cell.r || []).length || (cell.b || []).length || (cell.f || []).length);
         }).length;
       }
+      // ---------- Streaming Availability cross-check ----------
+      // When a server/live title's sheet opens, the server is asked for the
+      // same title on Streaming Availability (Movie of the Night). Its
+      // options merge into t.avail as the union of both sources; t.xmeta
+      // remembers, per country/way/service, which source(s) reported it,
+      // plus the deep link and rent/buy price when the second source gave
+      // one. Services only one source reports are marked "1 source" in the
+      // table. Nothing runs until the server says the second source is
+      // configured, and a failed check changes nothing on screen.
+      var XCHECK_BASE = "https://where-to-where.onrender.com";
+      var SVC_ALIAS = { disney: "disneyplus", appletv: "appletvplus", primevideo: "amazonprimevideo", amazonvideo: "amazonprimevideo", hbomax: "max", paramount: "paramountplus", peacockpremium: "peacock", googleplay: "googleplaymovies" };
+      function normSvc(name) {
+        var k = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        return SVC_ALIAS[k] || k;
+      }
+      function applyXcheck(t) {
+        if (!t.xdata) return;
+        var ways = ["s", "f", "r", "b"];
+        var meta = {};
+        Object.keys(t.avail || {}).forEach(function (code) {
+          var cell = t.avail[code];
+          meta[code] = {};
+          ways.forEach(function (w) {
+            meta[code][w] = {};
+            (cell[w] || []).forEach(function (p) {
+              meta[code][w][normSvc(cleanName(p).name)] = { srcs: { tmdb: true }, link: null, price: null };
+            });
+          });
+        });
+        var typeWay = { subscription: "s", free: "f", rent: "r", buy: "b", addon: "s" };
+        Object.keys(t.xdata.options || {}).forEach(function (code) {
+          if (!t.avail[code]) t.avail[code] = { s: [], f: [], r: [], b: [] };
+          if (!meta[code]) meta[code] = { s: {}, f: {}, r: {}, b: {} };
+          (t.xdata.options[code] || []).forEach(function (o) {
+            var w = typeWay[o.type] || "s";
+            var name = o.addon || o.service;
+            if (!name) return;
+            var key = normSvc(cleanName(name).name);
+            var m = meta[code][w][key];
+            if (!m) {
+              m = { srcs: {}, link: null, price: null };
+              meta[code][w][key] = m;
+              t.avail[code][w].push(name);
+            }
+            m.srcs.motn = true;
+            if (!m.link && o.link) m.link = o.link;
+            if (!m.price && o.price) m.price = o.price.formatted || ((o.price.amount || "") + " " + (o.price.currency || "")).replace(/\s+/g, " ").trim();
+          });
+        });
+        var dis = 0;
+        Object.keys(meta).forEach(function (code) {
+          ways.forEach(function (w) {
+            Object.keys(meta[code][w]).forEach(function (k) {
+              var s = meta[code][w][k].srcs;
+              if ((s.tmdb ? 1 : 0) + (s.motn ? 1 : 0) === 1) dis++;
+            });
+          });
+        });
+        t.xmeta = meta;
+        if (t.xcheck) t.xcheck.disagreements = dis;
+        t._xAvailRef = t.avail;
+      }
+      function syncXcheck(t) {
+        if (t.xdata && t._xAvailRef !== t.avail) applyXcheck(t);
+      }
+      function ensureXcheck(t) {
+        if (!t || !t.tmdb || (t.source !== "server" && t.source !== "live")) return;
+        if (t.xcheck || t._xLoading) return;
+        t._xLoading = true;
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+        function finish() { if (timer) clearTimeout(timer); t._xLoading = false; }
+        fetch(XCHECK_BASE + "/crosscheck/" + t.kind + "/" + t.tmdb, ctrl ? { signal: ctrl.signal } : {})
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            finish();
+            if (!data || data.configured === false) { t.xcheck = { status: "off" }; return; }
+            if (data.motn) {
+              t.xdata = data.motn;
+              t.xcheck = { status: "ready", at: data.fetched_at || "" };
+              applyXcheck(t);
+            } else {
+              t.xcheck = { status: data.reason === "error" ? "error" : "empty", at: data.fetched_at || "" };
+            }
+            if (sheetTitle === t && !sheetEl.hidden) {
+              var sc = sheetEl.scrollTop;
+              sheetContent.innerHTML = sheetHtml(t);
+              sheetEl.scrollTop = sc;
+            }
+          })
+          .catch(function () { finish(); t.xcheck = { status: "error" }; });
+      }
+      function xcheckNoteHtml(t) {
+        if (!t.xcheck) return "";
+        if (t.xcheck.status === "ready") {
+          var d = t.xcheck.disagreements || 0;
+          var when = t.xcheck.at ? String(t.xcheck.at).slice(0, 10) : "";
+          return '<p class="xcheck-note">Cross-checked with <b>Streaming Availability</b>' + (when ? " (" + esc(when) + ")" : "") + ": " + (d ? "<b>" + d + "</b> " + (d === 1 ? "service is" : "services are") + " reported by only one of the two sources and marked <b>1 source</b> in the table above; everything else is confirmed by both." : "both sources agree on every service in the table above.") + "</p>";
+        }
+        if (t.xcheck.status === "empty") {
+          return '<p class="xcheck-note">Streaming Availability has no listing for this title, so the table above is TMDB only.</p>';
+        }
+        return "";
+      }
+      function svcNameHtml(t, code, way, p) {
+        var c = cleanName(p);
+        var html = esc(c.name) + (c.est ? "\u2020" : "");
+        var meta = t.xmeta && t.xmeta[code] && t.xmeta[code][way] ? t.xmeta[code][way][normSvc(c.name)] : null;
+        if (meta) {
+          if (meta.link) html = '<a class="svc-link" href="' + esc(meta.link) + '" target="_blank" rel="noopener">' + html + "</a>";
+          if (meta.price) html += ' <span class="svc-price">' + esc(meta.price) + "</span>";
+          if (meta.srcs && ((meta.srcs.tmdb ? 1 : 0) + (meta.srcs.motn ? 1 : 0)) === 1) html += ' <span class="one-src">1 source</span>';
+        }
+        return html;
+      }
       function countryRowHtml(t, code, fam) {
         var cc = t.avail[code];
         if (fam && cc) {
@@ -982,12 +1101,12 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         if (!cc) {
           html += '<span class="line na">Not available</span>';
         } else {
-          if ((cc.s || []).length) html += '<span class="line"><b>Stream:</b> ' + cc.s.map(function (p) { return esc(cleanName(p).name) + (cleanName(p).est ? "\u2020" : ""); }).join(", ") + "</span>";
+          if ((cc.s || []).length) html += '<span class="line"><b>Stream:</b> ' + cc.s.map(function (p) { return svcNameHtml(t, code, "s", p); }).join(", ") + "</span>";
           var rb = [];
-          if ((cc.r || []).length) rb.push("Rent: " + cc.r.map(function (p) { return esc(cleanName(p).name) + (cleanName(p).est ? "\u2020" : ""); }).join(", "));
-          if ((cc.b || []).length) rb.push("Buy: " + cc.b.map(function (p) { return esc(cleanName(p).name) + (cleanName(p).est ? "\u2020" : ""); }).join(", "));
+          if ((cc.r || []).length) rb.push("Rent: " + cc.r.map(function (p) { return svcNameHtml(t, code, "r", p); }).join(", "));
+          if ((cc.b || []).length) rb.push("Buy: " + cc.b.map(function (p) { return svcNameHtml(t, code, "b", p); }).join(", "));
           if (rb.length) html += '<span class="line">' + rb.join(" &middot; ") + "</span>";
-          if ((cc.f || []).length) html += '<span class="line"><b>Free:</b> ' + cc.f.map(function (p) { return esc(cleanName(p).name); }).join(", ") + "</span>";
+          if ((cc.f || []).length) html += '<span class="line"><b>Free:</b> ' + cc.f.map(function (p) { return svcNameHtml(t, code, "f", p); }).join(", ") + "</span>";
           if (!(cc.s || []).length && !(cc.r || []).length && !(cc.b || []).length && !(cc.f || []).length) html += '<span class="line na">No listing found</span>';
         }
         html += "</span></div>";
@@ -1159,6 +1278,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
       var sheetTitle = null;
       var sheetService = "";
       function sheetHtml(t) {
+        syncXcheck(t);
         var st = titleStats(t);
         var codes = titleCountries(t);
         var count = availableCountryCount(t);
@@ -1239,14 +1359,14 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
               html += '<p class="more-note" style="margin-top:0"><strong>The server is awake, but this lookup failed</strong> (' + esc(t.loadErrorDetail || "unknown error") + '). Close this and tap the result again to retry; the catalog above keeps working either way.</p>';
             }
           } else if (codes.length) {
-            html += '<p class="more-note" style="margin-top:0">Every country TMDB lists for this title right now &mdash; ' + codes.length + ' countries, checked ' + esc(t.liveAt || "just now") + ' &mdash; grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world.</p>';
+            html += '<p class="more-note" style="margin-top:0">' + (t.xcheck && t.xcheck.status === "ready" ? "Every country listed for this title (TMDB + Streaming Availability)" : "Every country TMDB lists for this title right now") + ' &mdash; ' + codes.length + ' countries, checked ' + esc(t.liveAt || "just now") + ' &mdash; grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world.</p>';
             html += '<div class="full-table">' + countryTableHtml(t) + "</div>";
           } else {
             html += '<p class="more-note" style="margin-top:0">TMDB lists no watch providers for this title in any country right now &mdash; nothing is shown rather than a guess.</p>';
           }
         } else if (isServer) {
           if (codes.length) {
-            html += '<p class="more-note" style="margin-top:0">Every country TMDB lists for this title \u2014 ' + codes.length + ' in the 2026-12-11 refresh \u2014 grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world.</p>';
+            html += '<p class="more-note" style="margin-top:0">' + (t.xcheck && t.xcheck.status === "ready" ? "Every country listed for this title \u2014 TMDB catalog merged with a Streaming Availability cross-check. Grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world." : "Every country TMDB lists for this title \u2014 " + codes.length + " in the 2026-12-11 refresh \u2014 grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world.") + "</p>";
             html += '<div class="full-table">' + countryTableHtml(t) + "</div>";
           } else {
             html += '<p class="more-note" style="margin-top:0">TMDB lists no watch providers for this title in any country yet (2026-12-11 refresh) \u2014 nothing is shown rather than a guess. It will appear here once providers are listed.</p>';
@@ -1254,9 +1374,13 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         } else {
           html += countryTableHtml(t);
         }
+        html += xcheckNoteHtml(t);
         html += trustHtml(t);
         if (isServer || isLive) {
           html += '<p class="trust">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>';
+        }
+        if (t.xcheck && (t.xcheck.status === "ready" || t.xcheck.status === "empty")) {
+          html += '<p class="trust">Cross-check data by Streaming Availability (Movie of the Night).</p>';
         }
         html += '<div class="sheet-actions">';
         if (t.jw) {
@@ -1272,6 +1396,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         sheetTitle = t;
         sheetService = "";
         sheetContent.innerHTML = sheetHtml(t);
+        ensureXcheck(t);
         sheetEl.hidden = false;
         sheetBackdrop.hidden = false;
         document.body.classList.add("sheet-open");
