@@ -1351,6 +1351,11 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
       function visibleTitles() {
         var raw = state.q.trim();
         var list = TITLES.filter(function (t) {
+          // Theater-only / not-yet-released titles (no stream, free,
+          // rent or buy offer in any country) are never shown. Lite
+          // titles carry no baked availability, so they stay — theirs
+          // is checked live when opened.
+          if (!t.lite && availableCountryCount(t) === 0) return false;
           if (state.kind !== "all" && t.kind !== state.kind) return false;
           if (state.service && !titleHasService(t, state.service)) return false;
           if (state.country && !titleInCountry(t, state.country)) return false;
