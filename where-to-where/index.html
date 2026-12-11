@@ -2247,7 +2247,13 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         var lastQuery = "";
         var openLiveTitle = null;
         var catalogTmdb = {};
-        TITLES.forEach(function (t) { if (t.tmdb) catalogTmdb[t.tmdb] = true; });
+        TITLES.forEach(function (t) {
+          if (!t.tmdb) return;
+          // Theater-only titles are hidden from the catalog, so the
+          // badge must not claim them either.
+          if (!t.lite && typeof availableCountryCount === "function" && availableCountryCount(t) === 0) return;
+          catalogTmdb[t.tmdb] = true;
+        });
 
         function nowStamp() {
           try { return new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
