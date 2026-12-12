@@ -108,7 +108,19 @@ a { color: var(--accent); }
 .seg button:focus-visible, .save:focus-visible, .mylist:focus-visible, .tab:focus-visible {
         outline: 2px solid var(--accent); outline-offset: 2px;
       }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; }
+/* All four filters live in ONE pill, as tabs/sections of it; Donate
+   stays its own pill at the end of the line. */
+.filter-pill { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; gap: 2px; background: rgba(118,118,128,.12); border-radius: 999px; padding: 3px; }
+@media (prefers-color-scheme: dark) { .filter-pill { background: rgba(118,118,128,.24); } }
+.filter-pill .seg { flex: 0 1 auto; background: transparent; padding: 0; }
+.filter-pill .svc-filter { flex: 1 1 0; min-width: 0; border-left: 1px solid var(--separator); padding-left: 8px; margin-left: 2px; }
+.filter-pill .svc-filter select { background: transparent; max-width: none; width: 100%; min-width: 0; border-radius: 999px; }
+@media (max-width: 620px) {
+  .filter-pill .svc-name { display: none; }
+  .filter-pill .svc-filter { padding-left: 5px; }
+  .filter-pill .seg button { padding: 5px 7px; }
+}
 .donate-btn { margin-left: auto; border: 1px solid var(--separator); background: var(--fill); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .donate-btn:hover { background: var(--card); }
 .donate-blurb { margin: 0 16px; color: var(--secondary-label); font-size: 15px; line-height: 1.45; }
@@ -544,7 +556,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
         <div class="searchrow" role="search">
           <label class="search" for="q">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="q" type="search" placeholder="Search any title or a service" autocomplete="off" />
+            <input id="q" type="search" placeholder="Search any title" autocomplete="off" />
             <button type="button" id="qClear" class="q-clear" aria-label="Clear search" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           </label>
         </div>
@@ -552,22 +564,23 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
 
       <div class="toolbar">
         <div class="filters">
+         <div class="filter-pill">
           <div class="seg" id="kindSeg" role="group" aria-label="Type">
             <button type="button" data-kind="all" aria-pressed="true">All</button>
             <button type="button" data-kind="movie" aria-pressed="false">Movies</button>
             <button type="button" data-kind="tv" aria-pressed="false">TV shows</button>
           </div>
-          <label class="svc-filter">Service
+          <label class="svc-filter"><span class="svc-name">Service</span>
             <select id="serviceFilter" aria-label="Only show titles available on a service">
               <option value="">All services</option>
             </select>
           </label>
-          <label class="svc-filter">Country
+          <label class="svc-filter"><span class="svc-name">Country</span>
             <select id="countryFilter" aria-label="Only show titles available in a country">
               <option value="">All countries</option>
             </select>
           </label>
-          <label class="svc-filter">Way
+          <label class="svc-filter"><span class="svc-name">Way</span>
             <select id="wayFilter" aria-label="Only show titles available a certain way">
               <option value="">Any way</option>
               <option value="s">Stream</option>
@@ -576,6 +589,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
               <option value="b">Buy</option>
             </select>
           </label>
+         </div>
           <button type="button" id="donateBtn" class="donate-btn" aria-expanded="false">Donate ❤️</button>
         </div>
       </div>
