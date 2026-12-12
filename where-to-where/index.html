@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Where to Where — where a movie or show streams, rents, buys, or plays free in every country. Catalog: TMDB via your Where to Where server, refreshed daily (this build: 2026-12-11). Search also queries TMDB live, in realtime, through the same server for any other title." />
+    <meta name="description" content="Where to Where — where a movie or show streams, rents, buys, or plays free in every country. Catalog: TMDB via your Where to Where server, refreshed daily (this build: 2026-12-12). Search also queries TMDB live, in realtime, through the same server for any other title." />
     <meta property="og:title" content="Where to Where — find where any movie or show streams" />
     <meta property="og:description" content="See where any movie or TV show is streaming, free, for rent or to buy — country by country." />
     <meta property="og:type" content="website" />
@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
-<link rel="preload" href="catalog-data.js?v=2026-12-11" as="script" />
+<link rel="preload" href="catalog-data.js?v=2026-12-12" as="script" />
     <title>Where to Where</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -653,7 +653,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
       <p class="section-label" id="aboutAnchor">About</p>
       <section class="about" aria-label="About this data">
         <h2>About this data</h2>
-        <p><strong>Main catalog — Data: TMDB via your Where to Where server &middot; refreshed 2026-12-11.</strong> 2367 titles pulled from TMDB by your self-hosted server — its full current pull: trending titles plus the top popular movies and TV shows — which refreshes from TMDB daily; this page carries the 2026-12-11 refresh. Watch-provider data is by JustWatch (via TMDB) and covers every country TMDB lists for each title — up to 138 countries — grouped Stream (subscription and ad tiers) / Free / Rent / Buy. A country appears only when TMDB/JustWatch actually lists offers there: Cuba, for example, appears only on titles where it is genuinely listed, never as a guess. Sixty titles in this refresh have no provider listings anywhere yet — unreleased 2026&ndash;2027 films and older titles JustWatch doesn&rsquo;t track — and say so plainly. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <p><strong>Main catalog — Data: TMDB via your Where to Where server &middot; refreshed 2026-12-12.</strong> 2763 titles pulled from TMDB by your self-hosted server — its full current pull: trending titles plus the top popular movies and TV shows — which refreshes from TMDB daily; this page carries the 2026-12-12 refresh. Watch-provider data is by JustWatch (via TMDB) and covers every country TMDB lists for each title — up to 138 countries — grouped Stream (subscription and ad tiers) / Free / Rent / Buy. A country appears only when TMDB/JustWatch actually lists offers there: Cuba, for example, appears only on titles where it is genuinely listed, never as a guess. Sixty titles in this refresh have no provider listings anywhere yet — unreleased 2026&ndash;2027 films and older titles JustWatch doesn&rsquo;t track — and say so plainly. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
         <p><strong>Earlier snapshot (secondary) — checked Dec 7–8, 2026.</strong> 9 more titles sourced from JustWatch country pages (US and UK verified live), SearchOTT, StreamingTVEpisodes and the services&rsquo; own pages, kept only where the server catalog doesn&rsquo;t already carry the title and labeled &ldquo;Earlier snapshot&rdquo; on their cards. Streaming catalogs change constantly, so treat listings as a starting point and confirm before subscribing or renting. In that snapshot, Cuba has no JustWatch listings: only Netflix is documented as operating there, so most titles show as not available rather than a guess.</p>
         <p><strong>Live from TMDB — realtime search.</strong> As you type, the search also asks TMDB right now, through your Where to Where server&rsquo;s public address (where-to-where.onrender.com): any movie or show TMDB knows comes back in a &ldquo;Live from TMDB&rdquo; list, and tapping one fetches that title&rsquo;s current Stream / Free / Rent / Buy table for every country, stamped with the time it was checked. The server runs on a free tier that sleeps when idle, so the page starts waking it as soon as it opens, and before any live search it polls the server&rsquo;s health check every few seconds for up to about three minutes, searching only once the server confirms it is up. If the server never wakes, the page says that plainly &mdash; and says it differently from a lookup that failed on an awake server, with the actual error shown &mdash; and the catalog keeps working either way.</p>
         <p><strong>Live check:</strong> for a title that isn&rsquo;t in the catalog yet, the search also offers a live check &mdash; real requests from your browser to TVmaze and every Apple storefront, showing buy/rent listings by country with a checked-at stamp.</p>
@@ -673,7 +673,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
     </section>
 
 
-    <script src="catalog-data.js?v=2026-12-11"></script>
+    <script src="catalog-data.js?v=2026-12-12"></script>
     <script>
       "use strict";
       var COUNTRIES = [
@@ -872,7 +872,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
       ];
 
       // ---------- Server catalog (PRIMARY) ----------
-      // Data: TMDB via your Where to Where server - refreshed 2026-12-11.
+      // Data: TMDB via your Where to Where server - refreshed 2026-12-12.
       // Watch-provider data by JustWatch (via TMDB). Stream = flatrate + ads tiers.
       var COUNTRY_NAMES = {"AD": "Andorra", "AE": "United Arab Emirates", "AG": "Antigua & Barbuda", "AL": "Albania", "AO": "Angola", "AR": "Argentina", "AT": "Austria", "AU": "Australia", "AZ": "Azerbaijan", "BA": "Bosnia & Herzegovina", "BB": "Barbados", "BE": "Belgium", "BF": "Burkina Faso", "BG": "Bulgaria", "BH": "Bahrain", "BM": "Bermuda", "BO": "Bolivia", "BR": "Brazil", "BS": "Bahamas", "BY": "Belarus", "BZ": "Belize", "CA": "Canada", "CD": "DR Congo", "CH": "Switzerland", "CI": "Côte d'Ivoire", "CL": "Chile", "CM": "Cameroon", "CO": "Colombia", "CR": "Costa Rica", "CU": "Cuba", "CV": "Cape Verde", "CY": "Cyprus", "CZ": "Czechia", "DE": "Germany", "DK": "Denmark", "DO": "Dominican Republic", "DZ": "Algeria", "EC": "Ecuador", "EE": "Estonia", "EG": "Egypt", "ES": "Spain", "FI": "Finland", "FJ": "Fiji", "FR": "France", "GB": "United Kingdom", "GF": "French Guiana", "GG": "Guernsey", "GH": "Ghana", "GI": "Gibraltar", "GQ": "Equatorial Guinea", "GR": "Greece", "GT": "Guatemala", "GY": "Guyana", "HK": "Hong Kong", "HN": "Honduras", "HR": "Croatia", "HU": "Hungary", "ID": "Indonesia", "IE": "Ireland", "IL": "Israel", "IN": "India", "IQ": "Iraq", "IS": "Iceland", "IT": "Italy", "JM": "Jamaica", "JO": "Jordan", "JP": "Japan", "KE": "Kenya", "KR": "South Korea", "KW": "Kuwait", "LB": "Lebanon", "LC": "Saint Lucia", "LI": "Liechtenstein", "LT": "Lithuania", "LU": "Luxembourg", "LV": "Latvia", "LY": "Libya", "MA": "Morocco", "MC": "Monaco", "MD": "Moldova", "ME": "Montenegro", "MG": "Madagascar", "MK": "North Macedonia", "ML": "Mali", "MT": "Malta", "MU": "Mauritius", "MW": "Malawi", "MX": "Mexico", "MY": "Malaysia", "MZ": "Mozambique", "NE": "Niger", "NG": "Nigeria", "NI": "Nicaragua", "NL": "Netherlands", "NO": "Norway", "NZ": "New Zealand", "OM": "Oman", "PA": "Panama", "PE": "Peru", "PF": "French Polynesia", "PG": "Papua New Guinea", "PH": "Philippines", "PK": "Pakistan", "PL": "Poland", "PS": "Palestine", "PT": "Portugal", "PY": "Paraguay", "QA": "Qatar", "RO": "Romania", "RS": "Serbia", "RU": "Russia", "SA": "Saudi Arabia", "SC": "Seychelles", "SE": "Sweden", "SG": "Singapore", "SI": "Slovenia", "SK": "Slovakia", "SM": "San Marino", "SN": "Senegal", "SV": "El Salvador", "TC": "Turks & Caicos", "TD": "Chad", "TH": "Thailand", "TN": "Tunisia", "TR": "Turkey", "TT": "Trinidad & Tobago", "TW": "Taiwan", "TZ": "Tanzania", "UA": "Ukraine", "UG": "Uganda", "US": "United States", "UY": "Uruguay", "VA": "Vatican City", "VE": "Venezuela", "XK": "Kosovo", "YE": "Yemen", "ZA": "South Africa", "ZM": "Zambia", "ZW": "Zimbabwe", "UK": "United Kingdom"};
       var SERVER_TITLES = window.WTW_CATALOG || [];
@@ -1022,7 +1022,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
               " &middot; Price &amp; HD/4K not in TMDB provider data</p>";
           }
           var codes = titleCountries(t);
-          return '<p class="trust"><b>Data:</b> TMDB via your Where to Where server &middot; <b>refreshed 2026-12-11</b> &middot; watch providers by JustWatch &middot; ' +
+          return '<p class="trust"><b>Data:</b> TMDB via your Where to Where server &middot; <b>refreshed 2026-12-12</b> &middot; watch providers by JustWatch &middot; ' +
             (codes.length ? "<b>" + codes.length + (codes.length === 1 ? " country" : " countries") + " listed</b>" : "<b>No provider listings yet</b>") +
             " &middot; Price &amp; HD/4K not in TMDB provider data</p>";
         }
@@ -1266,7 +1266,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
             } else if (t.lite && t.liteLoaded) {
               html += '<p class="more-note">Checked live &mdash; TMDB lists no watch providers for this title in any country right now.</p>';
             } else {
-              html += '<p class="more-note">No watch providers listed anywhere yet in TMDB \u2014 this title has no streaming, free, rent or buy offers in the 2026-12-11 refresh.</p>';
+              html += '<p class="more-note">No watch providers listed anywhere yet in TMDB \u2014 this title has no streaming, free, rent or buy offers in the 2026-12-12 refresh.</p>';
             }
           }
         } else {
@@ -1422,7 +1422,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
       function render() {
         var list = visibleTitles();
         var availableCountAll = TITLES.filter(function (t) { return availableCountryCount(t) > 0; }).length;
-        meta.innerHTML = "<strong>" + list.length + " of " + TITLES.length + " titles</strong> · " + SERVER_TITLES.length + " from your server (TMDB, refreshed 2026-12-11) + " + (TITLES.length - SERVER_TITLES.length) + " earlier-snapshot titles · " + availableCountAll + " listed in at least one country";
+        meta.innerHTML = "<strong>" + list.length + " of " + TITLES.length + " titles</strong> · " + SERVER_TITLES.length + " from your server (TMDB, refreshed 2026-12-12) + " + (TITLES.length - SERVER_TITLES.length) + " earlier-snapshot titles · " + availableCountAll + " listed in at least one country";
         if (WTW_CATALOG_MISSING) meta.innerHTML = "<strong>Catalog file couldn't load</strong> — showing the built-in snapshot only; live search still works. " + meta.innerHTML;
         if (state.service) meta.innerHTML += " · showing only titles on <strong>" + esc(state.service) + "</strong> in at least one country";
         var filterNote = document.getElementById("tmdbFilterNote");
@@ -1745,11 +1745,11 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
               ? "Every country listed for this title \u2014 TMDB catalog merged with a Streaming Availability cross-check. Grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world."
               : (t.lite && t.liteLoaded)
                 ? "Every country TMDB lists for this title \u2014 checked " + esc(t.liveAt || "just now") + " \u2014 grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world."
-                : "Every country TMDB lists for this title \u2014 " + codes.length + " in the 2026-12-11 refresh \u2014 grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world.";
+                : "Every country TMDB lists for this title \u2014 " + codes.length + " in the 2026-12-12 refresh \u2014 grouped Stream (subscription + ads tiers) / Free / Rent / Buy. Scroll the table for the rest of the world.";
             html += '<p class="more-note" style="margin-top:0">' + noteTxt + "</p>";
             html += '<div class="full-table">' + countryTableHtml(t) + "</div>";
           } else {
-            html += '<p class="more-note" style="margin-top:0">' + ((t.lite && t.liteLoaded) ? "TMDB lists no watch providers for this title in any country right now \u2014 checked " + esc(t.liveAt || "just now") + " \u2014 nothing is shown rather than a guess." : "TMDB lists no watch providers for this title in any country yet (2026-12-11 refresh) \u2014 nothing is shown rather than a guess. It will appear here once providers are listed.") + "</p>";
+            html += '<p class="more-note" style="margin-top:0">' + ((t.lite && t.liteLoaded) ? "TMDB lists no watch providers for this title in any country right now \u2014 checked " + esc(t.liveAt || "just now") + " \u2014 nothing is shown rather than a guess." : "TMDB lists no watch providers for this title in any country yet (2026-12-12 refresh) \u2014 nothing is shown rather than a guess. It will appear here once providers are listed.") + "</p>";
           }
         } else {
           html += countryTableHtml(t);
@@ -2233,7 +2233,7 @@ h2, .poster-title, .pcard-title, .row-title, .hero-title, .live-title, .dir-coun
           html += '<details class="live-more"><summary>Every country checked: ' + totalStores + " storefronts — " + (totalStores - noList.length) + " with a listing, " + noList.length + ' with none</summary><p>No matching listing in: ' + noList.map(esc).join(", ") + ".</p></details>";
           html += '<p class="live-note">Subscription streaming (Netflix, Max, Disney+…) for this title is <strong>not</strong> in this live answer — those sources need server-side keys. In the catalog, this title ' +
             (TITLES.some(function (t) { return norm(t.title) === norm(q) || norm(t.title) === norm(title); })
-              ? " <strong>is</strong> one of the catalog titles, so its card shows the full streaming picture (server catalog refreshed 2026-12-11, or the Dec 7–8 snapshot for earlier-snapshot titles)."
+              ? " <strong>is</strong> one of the catalog titles, so its card shows the full streaming picture (server catalog refreshed 2026-12-12, or the Dec 7–8 snapshot for earlier-snapshot titles)."
               : " is <strong>not</strong> one of the catalog titles — the live answer above is the only one this page can give for it until it joins the catalog on your server&rsquo;s next daily TMDB refresh.") +
             "</p>";
           html += "</div>";
